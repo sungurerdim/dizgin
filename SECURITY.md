@@ -6,10 +6,8 @@ If you discover a security issue in DIZGIN, please **do not file a public
 GitHub issue**. Reports are handled privately so a fix can ship before
 the details are public.
 
-- **Preferred:** open a private advisory at
+- Open a private advisory at
   <https://github.com/sungurerdim/dizgin/security/advisories/new>.
-- **Alternate:** email the maintainer at <sungurerdim@gmail.com>
-  with `[dizgin security]` in the subject line.
 
 Please include enough detail for us to reproduce the issue: affected
 version (`dizgin --version`), platform, sandbox backend (restricted token /

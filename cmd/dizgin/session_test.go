@@ -306,8 +306,8 @@ func TestBuildToolEnv_CliOverridesTakesPrecedence(t *testing.T) {
 }
 
 func TestBuildToolEnv_ScratchDirOverridesTemp(t *testing.T) {
-	t.Setenv("TEMP", `C:\Users\Sungur\AppData\Local\Temp`)
-	t.Setenv("TMP", `C:\Users\Sungur\AppData\Local\Temp`)
+	t.Setenv("TEMP", `C:\Users\Alice\AppData\Local\Temp`)
+	t.Setenv("TMP", `C:\Users\Alice\AppData\Local\Temp`)
 	t.Setenv(brand.Env("NO_TEMP_OVERRIDE"), "")
 	const scratch = `C:\ProgramData\dizgin\appcontainer\dizgin-1234-567890`
 
@@ -333,7 +333,7 @@ func TestBuildToolEnv_ScratchDirOverridesTemp(t *testing.T) {
 }
 
 func TestBuildToolEnv_OptOutPreservesHostTemp(t *testing.T) {
-	const hostTemp = `C:\Users\Sungur\AppData\Local\Temp`
+	const hostTemp = `C:\Users\Alice\AppData\Local\Temp`
 	t.Setenv("TEMP", hostTemp)
 	t.Setenv(brand.Env("NO_TEMP_OVERRIDE"), "1")
 

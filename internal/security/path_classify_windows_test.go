@@ -42,7 +42,7 @@ func TestIsSystemPath(t *testing.T) {
 		{`C:\Program Files`, true},
 		{`C:\Program Files (x86)\Foo`, true},
 		{`C:\ProgramData\dizgin`, true},
-		{`C:\Users\Sungur\Project`, false},
+		{`C:\Users\Alice\Project`, false},
 		{`D:\GitHub\dizgin`, false},
 		{`C:\Windows-but-not`, false},
 		{``, false},

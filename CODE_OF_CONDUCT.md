@@ -14,8 +14,8 @@ If you observe behaviour that violates the Contributor Covenant — in
 this repository, in a related discussion, or in any project space —
 please contact the maintainer privately:
 
-- **Email:** <sungurerdim@gmail.com>
-- **Subject prefix:** `[dizgin conduct]`
+- **Private report:** <https://github.com/sungurerdim/dizgin/security/advisories/new>
+- **Title prefix:** `[dizgin conduct]`
 
 All reports are handled confidentially. The maintainer will review and
 respond within **5 business days** and will follow the enforcement

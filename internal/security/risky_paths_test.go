@@ -94,9 +94,9 @@ func TestIsRiskyPath_CloudCreds(t *testing.T) {
 
 func TestIsRiskyPath_CredentialStores(t *testing.T) {
 	cases := []string{
-		`C:\Users\Sungur\AppData\Local\Microsoft\Credentials\ABCDEF`,
-		`C:\Users\Sungur\AppData\Roaming\Microsoft\Credentials\foo`,
-		`C:\Users\Sungur\AppData\Local\Microsoft\Vault\Policy.vpol`,
+		`C:\Users\Alice\AppData\Local\Microsoft\Credentials\ABCDEF`,
+		`C:\Users\Alice\AppData\Roaming\Microsoft\Credentials\foo`,
+		`C:\Users\Alice\AppData\Local\Microsoft\Vault\Policy.vpol`,
 		`/home/alice/.gnupg/secring.gpg`,
 	}
 	for _, p := range cases {
@@ -108,9 +108,9 @@ func TestIsRiskyPath_CredentialStores(t *testing.T) {
 
 func TestIsRiskyPath_BrowserSessions(t *testing.T) {
 	cases := []string{
-		`C:\Users\Sungur\AppData\Local\Google\Chrome\User Data\Default\Cookies`,
-		`C:\Users\Sungur\AppData\Local\Microsoft\Edge\User Data\Default\Cookies-journal`,
-		`C:\Users\Sungur\AppData\Roaming\Mozilla\Firefox\Profiles\abc.default\cookies.sqlite`,
+		`C:\Users\Alice\AppData\Local\Google\Chrome\User Data\Default\Cookies`,
+		`C:\Users\Alice\AppData\Local\Microsoft\Edge\User Data\Default\Cookies-journal`,
+		`C:\Users\Alice\AppData\Roaming\Mozilla\Firefox\Profiles\abc.default\cookies.sqlite`,
 	}
 	for _, p := range cases {
 		risky, reason := IsRiskyPath(p)
@@ -125,8 +125,8 @@ func TestIsRiskyPath_BrowserSessions(t *testing.T) {
 
 func TestIsRiskyPath_PasswordManagers(t *testing.T) {
 	cases := []string{
-		`C:\Users\Sungur\Documents\personal.kdbx`,
-		`C:\Users\Sungur\AppData\Roaming\Bitwarden\data.json`,
+		`C:\Users\Alice\Documents\personal.kdbx`,
+		`C:\Users\Alice\AppData\Roaming\Bitwarden\data.json`,
 	}
 	for _, p := range cases {
 		risky, reason := IsRiskyPath(p)
@@ -141,7 +141,7 @@ func TestIsRiskyPath_PasswordManagers(t *testing.T) {
 
 func TestIsRiskyPath_OtherUserProfile(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Setenv("USERNAME", "Sungur")
+		t.Setenv("USERNAME", "Alice")
 	} else {
 		t.Setenv("USER", "alice")
 	}
@@ -152,14 +152,14 @@ func TestIsRiskyPath_OtherUserProfile(t *testing.T) {
 		// Different Windows user → risky.
 		risky, reason := IsRiskyPath(`C:\Users\Bob\Documents\foo.txt`)
 		if !risky {
-			t.Error(`C:\Users\Bob\... should be risky when running as Sungur`)
+			t.Error(`C:\Users\Bob\... should be risky when running as Alice`)
 		}
 		if reason != RiskOtherUserProfile {
 			t.Errorf("reason = %q, want %q", reason, RiskOtherUserProfile)
 		}
 		// Same user → not risky.
-		if risky, _ := IsRiskyPath(`C:\Users\Sungur\Documents\foo.txt`); risky {
-			t.Error(`C:\Users\Sungur\... should NOT be risky for user Sungur`)
+		if risky, _ := IsRiskyPath(`C:\Users\Alice\Documents\foo.txt`); risky {
+			t.Error(`C:\Users\Alice\... should NOT be risky for user Alice`)
 		}
 	} else {
 		// POSIX: different /home user → risky.

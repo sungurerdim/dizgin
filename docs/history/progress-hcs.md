@@ -26,7 +26,7 @@ Windows HCS Container sandbox projesi için kronolojik ilerleme, karşılaşıla
 **Baseline kanıtı (`cop --dry-run-mounts claude`):**
 
 - Toplam 41 mount entry.
-- **R1 FAIL**: `C:\Users\Sungur` (user profile kökü) mount listesinde, Force=true, RW, Guest=`C:\aipd-home`. Bu satır `addConfigDirMounts`'un FILE entry (`~/.claude.json`) için yaptığı `filepath.Dir(d)` parent mount'unun rewrite edilmiş hali. Kök neden kesinleşti.
+- **R1 FAIL**: `C:\Users\Alice` (user profile kökü) mount listesinde, Force=true, RW, Guest=`C:\aipd-home`. Bu satır `addConfigDirMounts`'un FILE entry (`~/.claude.json`) için yaptığı `filepath.Dir(d)` parent mount'unun rewrite edilmiş hali. Kök neden kesinleşti.
 - User profile altında 19 alt mount (`.claude`, `.cache`, `go`, `miniconda3`, `AppData/Local/...` vs).
 - Virtual home env override 8 case varyantı stripler, TEMP/APPDATA/USERPROFILE/HOME hepsi `C:\aipd-home` altına yönleniyor.
 
@@ -49,8 +49,8 @@ Windows HCS Container sandbox projesi için kronolojik ilerleme, karşılaşıla
 - `cmd/cop/dry_run.go`: dry-run disposable staging session kullanıyor.
 
 **R1 doğrulama (`cop --dry-run-mounts claude`):**
-- **Öncesi (baseline):** `C:\Users\Sungur` mount listesinde (Force=yes, RW, Guest=`C:\aipd-home`) → **R1 FAIL**.
-- **Sonrası:** `Host user profile root (C:\Users\Sungur) in mount list: no` → **R1 PASS**.
+- **Öncesi (baseline):** `C:\Users\Alice` mount listesinde (Force=yes, RW, Guest=`C:\aipd-home`) → **R1 FAIL**.
+- **Sonrası:** `Host user profile root (C:\Users\Alice) in mount list: no` → **R1 PASS**.
 
 **Test:** `go test ./cmd/cop/...` yeşil (8 staging testi + mevcut 20+ testin tamamı). `go vet ./...` temiz.
 
@@ -292,7 +292,7 @@ $ cop --dry-run-mounts claude       # R1 root-mount check: PASS
 **Deneme 3 (Hipotez: Git R/O mount):** `%ProgramFiles%/Git` R/W yapıldı
 **Sonuç:** Exit 57 devam etti
 
-**Deneme 4 (Session `87e2221a` root cause tespit):** Gerçek root cause bulundu: Claude Code `%LOCALAPPDATA%\Temp\claude\<workspace>\tasks\<id>.output` path'ine yazıyor. Host `%LOCALAPPDATA%` = `C:\Users\Sungur\AppData\Local` container'da mount edilmediği için (sadece alt dizin `\Temp` mount'u vardı) Claude Code alt klasör yaratamıyor.
+**Deneme 4 (Session `87e2221a` root cause tespit):** Gerçek root cause bulundu: Claude Code `%LOCALAPPDATA%\Temp\claude\<workspace>\tasks\<id>.output` path'ine yazıyor. Host `%LOCALAPPDATA%` = `C:\Users\Alice\AppData\Local` container'da mount edilmediği için (sadece alt dizin `\Temp` mount'u vardı) Claude Code alt klasör yaratamıyor.
 
 **Fix (uygulandı, test edilmedi):** `DefaultToolDeps`'e `%LOCALAPPDATA%/Temp` eklendi. Binary deploy edildi, session kullanıcı test etmeden bitti.
 

@@ -7,11 +7,10 @@ assignees: ""
 ---
 
 > **Stop.** Security issues must NOT be filed as public GitHub issues.
-> Please close this template without submitting and use one of the
-> private channels below:
+> Please close this template without submitting and use the private
+> channel below:
 >
 > - GitHub Security Advisories:
 >   <https://github.com/sungurerdim/dizgin/security/advisories/new>
-> - Email: <sungurerdim@gmail.com> (subject prefix `[dizgin security]`)
 >
 > See [`SECURITY.md`](../../SECURITY.md) for the full disclosure policy.

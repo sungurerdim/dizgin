@@ -4,7 +4,7 @@
 
 Security vulnerabilities **must not** be filed as public issues or PRs.
 See [`SECURITY.md`](SECURITY.md) for the disclosure procedure (private
-GitHub Security Advisory or `sungurerdim@gmail.com`).
+GitHub Security Advisory).
 
 ## Conventional Commits
 
